@@ -1,0 +1,61 @@
+id,image,text,label,label_name,split
+1,images/img_0001.png,Nobody wants you here. Just leave.,1,bully,train
+6,images/img_0006.png,Everyone knows you are a joke.,1,bully,train
+37,images/img_0037.png,I learned something new today.,0,nonbully,train
+46,images/img_0046.png,I enjoyed watching this movie.,0,nonbully,train
+14,images/img_0014.png,Nobody takes you seriously.,1,bully,train
+55,images/img_0055.png,That was a helpful explanation.,0,nonbully,train
+34,images/img_0034.png,Thanks for helping me today.,0,nonbully,train
+49,images/img_0049.png,Looking forward to the weekend.,0,nonbully,train
+13,images/img_0013.png,You are the worst person to work with.,1,bully,train
+58,images/img_0058.png,Hope your day goes well.,0,nonbully,train
+47,images/img_0047.png,Good luck for your competition.,0,nonbully,train
+51,images/img_0051.png,Happy birthday! Have a wonderful year.,0,nonbully,train
+32,images/img_0032.png,I really enjoyed this photo.,0,nonbully,train
+4,images/img_0004.png,Why do you even post? Nobody cares about you.,1,bully,train
+53,images/img_0053.png,I appreciate your feedback.,0,nonbully,train
+18,images/img_0018.png,Why are you always so annoying?,1,bully,train
+9,images/img_0009.png,You are embarrassing yourself again.,1,bully,train
+7,images/img_0007.png,Get lost. Nobody likes you.,1,bully,train
+41,images/img_0041.png,I am excited about the new project.,0,nonbully,train
+5,images/img_0005.png,You are a complete loser.,1,bully,train
+44,images/img_0044.png,Thank you for sharing this information.,0,nonbully,train
+20,images/img_0020.png,You are making a fool of yourself.,1,bully,train
+35,images/img_0035.png,This is such a beautiful evening.,0,nonbully,train
+59,images/img_0059.png,Thanks for being supportive.,0,nonbully,train
+26,images/img_0026.png,You always ruin everything.,1,bully,train
+57,images/img_0057.png,This is a great memory to keep.,0,nonbully,train
+16,images/img_0016.png,Everyone is laughing at you.,1,bully,train
+28,images/img_0028.png,You are not good enough.,1,bully,train
+10,images/img_0010.png,People would be happier without you.,1,bully,train
+31,images/img_0031.png,Have a great day everyone!,0,nonbully,train
+27,images/img_0027.png,People only tolerate you.,1,bully,train
+17,images/img_0017.png,You are useless at everything.,1,bully,train
+25,images/img_0025.png,Nobody asked for your opinion.,1,bully,train
+56,images/img_0056.png,Wishing you success in your new role.,0,nonbully,train
+12,images/img_0012.png,Everyone in class thinks you are weird.,1,bully,train
+33,images/img_0033.png,Good luck with your exam tomorrow.,0,nonbully,train
+54,images/img_0054.png,Let's solve this problem together.,0,nonbully,train
+42,images/img_0042.png,Your work looks really creative.,0,nonbully,train
+38,images/img_0038.png,Hope everyone has a wonderful weekend.,0,nonbully,train
+30,images/img_0030.png,Just disappear from this group.,1,bully,train
+45,images/img_0045.png,What a lovely family photo.,0,nonbully,train
+2,images/img_0002.png,"You are so stupid, everyone laughs at you.",1,bully,train
+22,images/img_0022.png,Everyone knows you cannot succeed.,1,bully,train
+3,images/img_0003.png,Stop embarrassing yourself. You are pathetic.,1,bully,train
+48,images/img_0048.png,The weather is beautiful today.,0,nonbully,train
+40,images/img_0040.png,Let's meet for coffee tomorrow.,0,nonbully,train
+36,images/img_0036.png,Congratulations on your achievement!,0,nonbully,train
+24,images/img_0024.png,You are such an embarrassment.,1,bully,train
+50,images/img_0050.png,This recipe looks delicious.,0,nonbully,validation
+11,images/img_0011.png,Your posts are always terrible.,1,bully,validation
+23,images/img_0023.png,Stop acting like you are better than everyone.,1,bully,validation
+19,images/img_0019.png,No one wants to be your friend.,1,bully,validation
+60,images/img_0060.png,Enjoy your holiday!,0,nonbully,validation
+21,images/img_0021.png,Your ideas are completely worthless.,1,bully,validation
+8,images/img_0008.png,You cannot do anything right.,1,bully,validation
+43,images/img_0043.png,Have a safe journey home.,0,nonbully,validation
+15,images/img_0015.png,You should stop talking because you sound ridiculous.,1,bully,validation
+29,images/img_0029.png,Everyone is tired of your nonsense.,1,bully,validation
+52,images/img_0052.png,Nice work on the presentation.,0,nonbully,validation
+39,images/img_0039.png,That was a really useful presentation.,0,nonbully,validation
