@@ -203,3 +203,22 @@ def test_video(tmp_path):
     assert body["transcript"] == "you are a stupid loser"
     assert body["evidence"]["has_audio"] is True
     assert body["llm_analysis"]["available"] is True
+
+
+def test_qwen_request_hides_reasoning_and_parses_think_blocks(monkeypatch):
+    sent = {}
+
+    def qwen_post(url, **kwargs):
+        sent.update(kwargs["json"])
+        reply = "<think>reasoning...</think>\n```json\n" + json.dumps(LLM_JSON) + "\n```"
+        return FakeResponse({"choices": [{"message": {"content": reply}}]})
+
+    monkeypatch.setattr(settings, "groq_llm_model", "qwen/qwen3-32b")
+    monkeypatch.setattr(llm_analyzer.requests, "post", qwen_post)
+    r = client.post("/predict/text", json={"text": "you are stupid"})
+    assert r.status_code == 200
+    assert sent["model"] == "qwen/qwen3-32b"
+    assert sent["reasoning_format"] == "hidden"
+    llm = r.json()["llm_analysis"]
+    assert llm["available"] is True and llm["model"] == "qwen/qwen3-32b"
+    assert llm["harmful_score"] == 88

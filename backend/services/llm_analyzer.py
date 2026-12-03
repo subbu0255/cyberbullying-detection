@@ -6,6 +6,7 @@ bullying category, severity, target, flagged phrases and advice.
 """
 
 import json
+import re
 from typing import Any, Dict, Optional
 
 import requests
@@ -93,6 +94,36 @@ def _normalise(data: Dict[str, Any]) -> Dict[str, Any]:
     return data
 
 
+def _parse_json(message: str) -> Dict[str, Any]:
+    """Parse the model reply, tolerating <think> blocks and code fences."""
+    message = re.sub(r"<think>.*?</think>", "", message or "", flags=re.DOTALL).strip()
+    message = re.sub(r"^```(?:json)?|```$", "", message).strip()
+    try:
+        return json.loads(message)
+    except json.JSONDecodeError:
+        match = re.search(r"\{.*\}", message, flags=re.DOTALL)
+        if not match:
+            raise
+        return json.loads(match.group(0))
+
+
+def _request_body(user_prompt: str) -> Dict[str, Any]:
+    body: Dict[str, Any] = {
+        "model": settings.groq_llm_model,
+        "temperature": 0.1,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_prompt},
+        ],
+    }
+    # Qwen3 is a reasoning model: keep its <think> output out of the reply
+    # so the content is pure JSON.
+    if "qwen" in settings.groq_llm_model.lower():
+        body["reasoning_format"] = "hidden"
+    return body
+
+
 class GroqAnalyzer:
     @property
     def available(self) -> bool:
@@ -136,15 +167,7 @@ class GroqAnalyzer:
                     "Authorization": f"Bearer {settings.groq_api_key}",
                     "Content-Type": "application/json",
                 },
-                json={
-                    "model": settings.groq_llm_model,
-                    "temperature": 0.1,
-                    "response_format": {"type": "json_object"},
-                    "messages": [
-                        {"role": "system", "content": SYSTEM_PROMPT},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                },
+                json=_request_body(user_prompt),
                 timeout=settings.groq_timeout_sec,
             )
             if response.status_code >= 400:
@@ -154,7 +177,7 @@ class GroqAnalyzer:
                     "error": f"Groq API error {response.status_code}: {response.text[:300]}",
                 }
             message = response.json()["choices"][0]["message"]["content"]
-            data = _normalise(json.loads(message))
+            data = _normalise(_parse_json(message))
         except Exception as exc:  # network errors, bad JSON, ...
             return {
                 "available": False,

@@ -13,7 +13,7 @@ Five input types, each turned into text and scored by the same RoBERTa model:
 | **Video** | frames every 2 s → OCR, soundtrack → Whisper → RoBERTa (max of speech / on-screen / combined) | `POST /predict/video` |
 
 **Groq AI analysis.** When `GROQ_API_KEY` is set, every result also gets an
-`llm_analysis` block from a Groq-hosted LLM (`llama-3.3-70b-versatile`):
+`llm_analysis` block from a Groq-hosted LLM (`qwen/qwen3-32b`):
 harm score (0-100), severity, bullying type (insult, threat, harassment,
 hate speech, exclusion, ...), category breakdown, target, tone, flagged
 phrases, explanation and recommended actions. Add `?llm=false` to skip it.

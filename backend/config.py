@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     # Groq LLM analysis
     groq_api_key: str = ""
     groq_base_url: str = "https://api.groq.com/openai/v1"
-    groq_llm_model: str = "llama-3.3-70b-versatile"
+    groq_llm_model: str = "qwen/qwen3-32b"
     groq_whisper_model: str = "whisper-large-v3-turbo"
     enable_llm_analysis: bool = True
     groq_timeout_sec: int = 60
