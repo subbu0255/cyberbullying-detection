@@ -1,29 +1,35 @@
 from typing import Any, Dict
 
-import torch
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
-
 from backend.config import settings
 
 
 class TextModel:
+    """RoBERTa offensive-language classifier, loaded on first use."""
+
     def __init__(self) -> None:
         self.model_name = settings.text_model_name
         self.threshold = settings.text_threshold
+        self.tokenizer = None
+        self.model = None
 
-        self.tokenizer = AutoTokenizer.from_pretrained(
-            self.model_name
-        )
+    def _load(self) -> None:
+        if self.model is not None:
+            return
 
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+        self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
         self.model = AutoModelForSequenceClassification.from_pretrained(
             self.model_name
         )
-
         self.model.eval()
 
     def predict(self, text: str) -> Dict[str, Any]:
         if not text or not text.strip():
             raise ValueError("Text cannot be empty.")
+
+        self._load()
+        import torch
 
         text = text.strip()
 
