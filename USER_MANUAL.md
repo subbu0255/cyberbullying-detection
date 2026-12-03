@@ -141,6 +141,30 @@ A generic ViT is optional and disabled by default.
 Enter typed text and upload an image. OCR text and typed text are combined
 for the current prototype.
 
+## 9a. Audio
+
+Upload an audio file (mp3, wav, m4a, ogg, flac, webm) or record with the
+microphone. Workflow:
+
+Audio -> ffmpeg (16 kHz mono) -> Whisper transcript -> RoBERTa signal.
+
+## 9b. Video
+
+Upload a video (mp4, mov, avi, mkv, webm). Workflow:
+
+Video -> one frame every `VIDEO_FRAME_INTERVAL_SEC` (max `VIDEO_MAX_FRAMES`)
+-> OCR per frame; audio track -> Whisper transcript. Speech, on-screen text
+and the combined text are each scored, and the highest score is reported so a
+long harmless transcript cannot hide one harmful caption.
+
+## 9c. Groq AI analysis
+
+Set `GROQ_API_KEY` in `.env`. The result then shows an AI harm score,
+severity, bullying type, category breakdown, target, tone, flagged phrases
+(highlighted in the analysed text), an explanation and recommended actions.
+The overall harm score in the UI is the average of the RoBERTa score and the
+AI score. Turn it off with the sidebar toggle or `?llm=false`.
+
 ## 10. Important: do not run old training
 
 Do NOT run:

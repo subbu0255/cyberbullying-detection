@@ -1,9 +1,7 @@
 from io import BytesIO
 from typing import Any, Dict, Optional
 
-import torch
 from PIL import Image
-from transformers import AutoImageProcessor, AutoModelForImageClassification
 
 from backend.config import settings
 
@@ -21,8 +19,11 @@ class VisionModel:
         self.model = None
         self.model_name = settings.image_model_name
 
-        if not settings.enable_vision_model:
+    def _load(self) -> None:
+        if self.available or not settings.enable_vision_model:
             return
+
+        from transformers import AutoImageProcessor, AutoModelForImageClassification
 
         self.processor = AutoImageProcessor.from_pretrained(self.model_name)
         self.model = AutoModelForImageClassification.from_pretrained(
@@ -32,10 +33,19 @@ class VisionModel:
         self.available = True
 
     def predict(self, image_bytes: bytes) -> Optional[Dict[str, Any]]:
-        if not self.available:
+        if not settings.enable_vision_model:
             return None
 
         image = Image.open(BytesIO(image_bytes)).convert("RGB")
+        return self.predict_pil(image)
+
+    def predict_pil(self, image: Image.Image) -> Optional[Dict[str, Any]]:
+        if not settings.enable_vision_model:
+            return None
+
+        self._load()
+        import torch
+
         inputs = self.processor(images=image, return_tensors="pt")
 
         with torch.inference_mode():
